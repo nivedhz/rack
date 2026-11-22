@@ -5,11 +5,16 @@ use crate::{
         commit::{CommitEntry, CommitId},
         repository::Repository,
     },
-    error::Result,
+    error::{Error, Result},
     storage::fsutil,
 };
 
 pub fn get_entry(repo: &Repository, commit: &CommitId) -> Result<CommitEntry> {
+    if !repo.commit_entry_file(commit).exists() {
+        return Err(Error::CommitNotFound {
+            commit: commit.hash(),
+        });
+    }
     let commit_content =
         fsutil::read_file_to_string(&repo.commit_entry_file(commit)).unwrap_or_default();
 
