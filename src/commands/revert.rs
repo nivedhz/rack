@@ -13,22 +13,22 @@ pub fn run(commit: String) -> Result<()> {
     let repo = Repository::discover(&env::current_dir()?)?;
     let ig = ignore_file::get_ignored(&repo)?;
     let baby = baby_file::get_baby(&repo);
+
+    let target_commit = CommitId::new(commit)?;
+    let target_commit_entry = commit_file::get_entry(&repo, &target_commit)?;
+    let target_commit_parent = target_commit_entry.parent();
+
     let head_file = repo.head(&baby.path_name().path());
-
-    let commit = CommitId::new(commit)?;
-    let commit_entry = commit_file::get_entry(&repo, &commit)?;
-    let commit_parent = commit_entry.parent();
-
     let curr_head_id = head_file::get_commit(&head_file)?;
     let curr_head = commit_file::get_entry(&repo, &curr_head_id)?;
 
-    if let CommitParent::Parent(id) = commit_parent {
+    let new_msg = format!(
+        "Revert \"{}\"\nThis reverts commit {}",
+        target_commit_entry.message(),
+        target_commit_entry.id().hash()
+    );
+    if let CommitParent::Parent(id) = target_commit_parent {
         let prev_commit = commit_file::get_entry(&repo, &id)?;
-        let new_msg = format!(
-            "Revert \"{}\"\nThis reverts commit {}",
-            commit_entry.message(),
-            commit_entry.id().hash()
-        );
         let new_commit = CommitEntry::new(
             CommitId::random(),
             CommitParent::Parent(curr_head.id()),
@@ -40,18 +40,13 @@ pub fn run(commit: String) -> Result<()> {
         commit_file::write_commit(&repo, &new_commit, &new_commit.id(), &head_file)?;
         fsutil::materialize_commit(&new_commit.id(), &repo, &ig)?;
     } else {
-        let new_msg = format!(
-            "Revert \"{}\"\nThis reverts commit {}",
-            commit_entry.message(),
-            commit_entry.id().hash()
-        );
         let new_commit = CommitEntry::new(
             CommitId::random(),
             CommitParent::Parent(curr_head.id()),
             new_msg,
-            commit_entry.author(),
-            commit_entry.timestamp(),
-            commit_entry.idx(),
+            target_commit_entry.author(),
+            target_commit_entry.timestamp(),
+            target_commit_entry.idx(),
         );
         commit_file::write_commit(&repo, &new_commit, &new_commit.id(), &head_file)?;
         repository::clear_root(&repo, &ig)?;
