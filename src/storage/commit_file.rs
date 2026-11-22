@@ -27,8 +27,13 @@ pub fn write_commit(
     id: &CommitId,
     head_file: &Path,
 ) -> Result<()> {
-    fs::create_dir(repo.commit_entry_dir(id))?;
-    fsutil::write_atomic(&repo.commit_entry_file(id), &commit.serialize())?;
+    if !repo.commit_entry_dir(id).exists() {
+        fs::create_dir(repo.commit_entry_dir(id))?;
+    }
+    if !repo.commit_entry_file(id).exists() {
+        fsutil::write_atomic(&repo.commit_entry_file(id), &commit.serialize())?;
+    }
+
     fsutil::write_atomic(head_file, id.hash().as_bytes())?;
 
     Ok(())
