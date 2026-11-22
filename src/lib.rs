@@ -64,7 +64,9 @@ pub fn run() -> Result<()> {
             output::log(false, vec![show_res.log])?;
             output::diff(show_res.diff)?;
         }
+        // rack merge <branch>
         cli::Commands::Merge { branch } => merge::run(branch)?,
+        // rack revert <commit>
         cli::Commands::Revert { commit } => revert::run(commit)?,
     }
     Ok(())
