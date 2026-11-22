@@ -26,8 +26,8 @@ pub enum Error {
     NoCommitsFound { message: String },
     #[error("fatal: commit '{commit}' did not match any commits.")]
     CommitNotFound { commit: String },
-    #[error("fatal: {message}")]
-    InvalidCommit { message: String },
+    #[error("fatal: '{hash}' is an invalid commit id")]
+    InvalidCommit { hash: String },
     #[error("fatal: {message}")]
     InvalidObject { message: String },
     #[error("fatal: {name} is an invalid branch name!")]

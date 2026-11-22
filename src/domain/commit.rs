@@ -15,9 +15,7 @@ pub struct CommitId {
 impl CommitId {
     pub fn new(hash: String) -> Result<CommitId> {
         if hash.len() != 64 {
-            return Err(Error::InvalidCommit {
-                message: format!("'{hash}' invalid commit id"),
-            });
+            return Err(Error::InvalidCommit { hash });
         }
 
         Ok(CommitId { hash })
