@@ -4,7 +4,7 @@ pub enum Error {
     IO { src: String },
     #[error("fatal: {path} has no parent")]
     NoParent { path: String },
-    #[error("fatal: cannot perform changes as 'README.md' and 'README.md' are the same!")]
+    #[error("fatal: cannot perform changes as '{path}' and '{path}' are the same!")]
     PathIsSame { path: String },
     #[error("fatal: '{path}' is not inside repository '{repo}'")]
     PathNotInRepo { path: String, repo: String },
