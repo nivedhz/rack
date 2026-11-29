@@ -51,13 +51,13 @@ impl IndexEntry {
         // <size> <relative path> <hash> <ctime nsec> <mtime nsec>\n
         let mut bytes: Vec<u8> = Vec::new();
         bytes.extend_from_slice(self.size.to_string().as_bytes());
-        bytes.push(0x20);
+        bytes.push(0x00);
         bytes.extend_from_slice(self.path.to_string().as_bytes());
-        bytes.push(0x20);
+        bytes.push(0x00);
         bytes.extend_from_slice(self.object_id.hash().as_bytes());
-        bytes.push(0x20);
+        bytes.push(0x00);
         bytes.extend_from_slice(self.ctime.to_string().as_bytes());
-        bytes.push(0x20);
+        bytes.push(0x00);
         bytes.extend_from_slice(self.mtime.to_string().as_bytes());
         bytes.push(0x0A);
 
@@ -86,7 +86,7 @@ impl IndexEntries {
 
         for entry in idx_content.lines() {
             let (size, path, object_id, ctime, mtime) =
-                entry.split_whitespace().collect_tuple().unwrap_or_default();
+                entry.split("\0").collect_tuple().unwrap_or_default();
 
             entries.insert(
                 RepoPath::new(path),

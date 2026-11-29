@@ -103,9 +103,10 @@ impl CommitEntry {
         }
     }
     pub fn from_string(file_content: String, hash: String) -> Result<CommitEntry> {
-        let (header, body) = file_content.rsplit_once("\0").unwrap_or_default();
+        let (header, body) = file_content.split_once("\n").unwrap_or_default();
         let (parent, message, author_name, author_email, timestamp) = header
-            .split("\0")
+            .trim_end_matches('\0')
+            .split('\0')
             .map(String::from)
             .collect_tuple()
             .unwrap_or_default();
