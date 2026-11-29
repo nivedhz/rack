@@ -38,8 +38,8 @@ pub enum Error {
     BranchInUse { name: String },
     #[error("fatal: no path provided")]
     NoPathProvided,
-    #[error("Conversion error: {message}")]
-    Convert { message: String },
+    #[error(transparent)]
+    Convert(#[from] std::convert::Infallible),
     #[error(transparent)]
     TomlDeserialize(#[from] toml::de::Error),
     #[error(transparent)]
@@ -54,14 +54,6 @@ pub enum Error {
     StripPrefix(#[from] std::path::StripPrefixError),
     #[error(transparent)]
     Persist(#[from] tempfile::PersistError),
-}
-
-impl From<std::convert::Infallible> for Error {
-    fn from(value: std::convert::Infallible) -> Self {
-        Error::Convert {
-            message: value.to_string(),
-        }
-    }
 }
 
 pub type Result<T> = std::result::Result<T, Error>;
