@@ -1,7 +1,5 @@
 #[derive(thiserror::Error, Debug)]
 pub enum Error {
-    #[error("fatal: {src}")]
-    IO { src: String },
     #[error("fatal: {path} has no parent")]
     NoParent { path: String },
     #[error("fatal: cannot perform changes as '{path}' and '{path}' are the same!")]
@@ -32,8 +30,6 @@ pub enum Error {
     InvalidObject { message: String },
     #[error("fatal: {name} is an invalid branch name!")]
     InvalidBranch { name: String },
-    #[error("fatal: {message}")]
-    Convert { message: String },
     #[error("fatal: a branch named '{name}' already exists!")]
     BranchExists { name: String },
     #[error("fatal: branch named '{name}' doesn't exist!")]
@@ -42,69 +38,30 @@ pub enum Error {
     BranchInUse { name: String },
     #[error("fatal: no path provided")]
     NoPathProvided,
+    #[error("Conversion error: {message}")]
+    Convert { message: String },
+    #[error(transparent)]
+    TomlDeserialize(#[from] toml::de::Error),
+    #[error(transparent)]
+    TomlSerialize(#[from] toml::ser::Error),
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
+    #[error(transparent)]
+    ParseInt(#[from] std::num::ParseIntError),
+    #[error(transparent)]
+    Utf8(#[from] std::string::FromUtf8Error),
+    #[error(transparent)]
+    StripPrefix(#[from] std::path::StripPrefixError),
+    #[error(transparent)]
+    Persist(#[from] tempfile::PersistError),
 }
-impl From<toml::de::Error> for Error {
-    fn from(err: toml::de::Error) -> Self {
-        Error::Convert {
-            message: err.to_string(),
-        }
-    }
-}
+
 impl From<std::convert::Infallible> for Error {
-    fn from(err: std::convert::Infallible) -> Self {
-        Error::IO {
-            src: err.to_string(),
-        }
-    }
-}
-impl From<toml::ser::Error> for Error {
-    fn from(err: toml::ser::Error) -> Self {
-        Error::IO {
-            src: err.to_string(),
+    fn from(value: std::convert::Infallible) -> Self {
+        Error::Convert {
+            message: value.to_string(),
         }
     }
 }
 
-impl From<std::io::Error> for Error {
-    fn from(err: std::io::Error) -> Self {
-        Error::IO {
-            src: err.to_string(),
-        }
-    }
-}
-impl From<std::num::ParseIntError> for Error {
-    fn from(err: std::num::ParseIntError) -> Self {
-        Error::IO {
-            src: err.to_string(),
-        }
-    }
-}
-impl From<&str> for Error {
-    fn from(err: &str) -> Self {
-        Error::IO {
-            src: err.to_string(),
-        }
-    }
-}
-impl From<std::string::FromUtf8Error> for Error {
-    fn from(err: std::string::FromUtf8Error) -> Self {
-        Error::IO {
-            src: err.to_string(),
-        }
-    }
-}
-impl From<std::path::StripPrefixError> for Error {
-    fn from(err: std::path::StripPrefixError) -> Self {
-        Error::IO {
-            src: err.to_string(),
-        }
-    }
-}
-impl From<tempfile::PersistError> for Error {
-    fn from(err: tempfile::PersistError) -> Self {
-        Error::IO {
-            src: err.to_string(),
-        }
-    }
-}
 pub type Result<T> = std::result::Result<T, Error>;
