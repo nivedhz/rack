@@ -7,7 +7,8 @@ use crate::{
 
 pub fn ensure_created(root: &Path) -> Result<()> {
     fs::create_dir_all(layout::rack_dir(root))?;
-    fs::create_dir_all(layout::head(root))?;
+    fs::create_dir_all(layout::heads(root))?;
+    fs::create_dir_all(layout::tags(root))?;
     fs::create_dir_all(layout::objects_dir(root))?;
     fs::File::create(layout::baby(root))?;
     fs::File::create(layout::ignore_file(root))?;
