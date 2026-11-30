@@ -41,7 +41,7 @@ impl Repository {
         layout::index(&self.root)
     }
     pub fn head_dir(&self) -> PathBuf {
-        layout::head(&self.root)
+        layout::heads(&self.root)
     }
     pub fn baby(&self) -> PathBuf {
         layout::baby(&self.root)
