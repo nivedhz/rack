@@ -58,6 +58,9 @@ impl Repository {
     pub fn tag_ref(&self, name: &str) -> PathBuf {
         layout::tags(&self.root).join(name)
     }
+    pub fn tag_ref_dir(&self) -> PathBuf {
+        layout::tags(&self.root)
+    }
     pub fn config(&self) -> PathBuf {
         layout::config(&self.root)
     }
