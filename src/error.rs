@@ -38,6 +38,8 @@ pub enum Error {
     BranchInUse { name: String },
     #[error("fatal: no path provided")]
     NoPathProvided,
+    #[error("fatal: tag '{tag}' not found")]
+    TagNotFound { tag: String },
     #[error(transparent)]
     Convert(#[from] std::convert::Infallible),
     #[error(transparent)]
