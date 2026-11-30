@@ -14,6 +14,9 @@ pub fn index(root: &Path) -> PathBuf {
 pub fn heads(root: &Path) -> PathBuf {
     rack_dir(root).join("hump").join("baby")
 }
+pub fn tags(root: &Path) -> PathBuf {
+    rack_dir(root).join("hump").join("tags")
+}
 pub fn baby(root: &Path) -> PathBuf {
     rack_dir(root).join("BABY")
 }
