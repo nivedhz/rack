@@ -73,4 +73,10 @@ pub enum Commands {
     Merge { branch: String },
     /// Revert some existing commits
     Revert { commit: String },
+    /// Add, delete or list tags
+    Tag {
+        #[arg(short)]
+        delete: bool,
+        name: Option<String>,
+    },
 }
