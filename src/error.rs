@@ -40,6 +40,8 @@ pub enum Error {
     NoPathProvided,
     #[error("fatal: tag '{tag}' not found")]
     TagNotFound { tag: String },
+    #[error("fatal: tag '{tag}' already exists")]
+    TagAlreadyExists { tag: String },
     #[error(transparent)]
     Convert(#[from] std::convert::Infallible),
     #[error(transparent)]
