@@ -68,6 +68,7 @@ pub fn run() -> Result<()> {
         cli::Commands::Merge { branch } => merge::run(branch)?,
         // rack revert <commit>
         cli::Commands::Revert { commit } => revert::run(commit)?,
+        // rack tag |-d| |name|
         cli::Commands::Tag { delete, name } => tag::run(delete, name)?,
     }
     Ok(())
