@@ -10,8 +10,8 @@ pub fn rack_dir(root: &Path) -> PathBuf {
 pub fn index(root: &Path) -> PathBuf {
     rack_dir(root).join("panty-list")
 }
-/// Get the current rack head path
-pub fn head(root: &Path) -> PathBuf {
+/// Get rack head path
+pub fn heads(root: &Path) -> PathBuf {
     rack_dir(root).join("hump").join("baby")
 }
 pub fn baby(root: &Path) -> PathBuf {
