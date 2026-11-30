@@ -3,7 +3,7 @@ use clap::Parser;
 
 use crate::commands::{
     add, branch, commit, config, diff, init, log, merge, mv, restore, revert, rm, show, status,
-    switch,
+    switch, tag,
 };
 
 mod cli;
@@ -68,6 +68,7 @@ pub fn run() -> Result<()> {
         cli::Commands::Merge { branch } => merge::run(branch)?,
         // rack revert <commit>
         cli::Commands::Revert { commit } => revert::run(commit)?,
+        cli::Commands::Tag { delete, name } => tag::run(delete, name)?,
     }
     Ok(())
 }
