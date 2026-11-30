@@ -13,3 +13,4 @@ pub mod rm;
 pub mod show;
 pub mod status;
 pub mod switch;
+pub mod tag;
