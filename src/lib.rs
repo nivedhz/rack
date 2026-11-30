@@ -13,6 +13,8 @@ mod error;
 mod output;
 mod storage;
 
+// TODO: make the string storage into byte storage and add nicer delimiters with fixed contents and
+// sizes
 pub fn run() -> Result<()> {
     let args = cli::Cli::parse();
 
