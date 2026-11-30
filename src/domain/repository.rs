@@ -55,6 +55,9 @@ impl Repository {
     pub fn commits_dir(&self) -> PathBuf {
         layout::commits_dir(&self.root)
     }
+    pub fn tag_ref(&self, name: &str) -> PathBuf {
+        layout::tags(&self.root).join(name)
+    }
     pub fn config(&self) -> PathBuf {
         layout::config(&self.root)
     }
