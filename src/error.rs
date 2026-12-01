@@ -42,6 +42,8 @@ pub enum Error {
     TagNotFound { tag: String },
     #[error("fatal: tag '{tag}' already exists")]
     TagAlreadyExists { tag: String },
+    #[error("fatal: tag '{tag}' is an invalid name")]
+    InvalidTag { tag: String },
     #[error("fatal: could not resolve the ref 'HEAD'")]
     HeadNotResolved,
     #[error(transparent)]
