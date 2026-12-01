@@ -33,6 +33,9 @@ pub fn run(delete: bool, name: Option<String>) -> Result<()> {
         }
 
         let curr_head = head_file::get_commit(&head_path)?;
+        if name.contains('/') || name.contains('\\') {
+            return Err(Error::InvalidTag { tag: name });
+        }
         fsutil::write_atomic(&tag_ref, &curr_head.serialize())?;
         println!("created tag '{}' ({})", name, curr_head.short());
         return Ok(());
