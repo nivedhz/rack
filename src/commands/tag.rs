@@ -1,7 +1,7 @@
 use std::{env, fs};
 
 use crate::{
-    domain::{commit::CommitId, repo_path::RepoPath, repository::Repository},
+    domain::{commit::CommitId, repository::Repository},
     error::{Error, Result},
     storage::{baby_file, fsutil, head_file},
 };
@@ -33,17 +33,13 @@ pub fn run(delete: bool, name: Option<String>) -> Result<()> {
         }
 
         let curr_head = head_file::get_commit(&head_path)?;
-        if name.contains('/') || name.contains('\\') {
-            return Err(Error::InvalidTag { tag: name });
-        }
         fsutil::write_atomic(&tag_ref, &curr_head.serialize())?;
         println!("created tag '{}' ({})", name, curr_head.short());
         return Ok(());
     }
 
-    let ref_tags = fs::read_dir(repo.tag_ref_dir())?;
+    let ref_tags = fsutil::collect_files_all(&repo.tag_ref_dir())?;
     for tag in ref_tags {
-        let tag = RepoPath::new(tag?.path());
         print!("{}  ", tag.strip_prefix(&repo.tag_ref_dir())?)
     }
     if fs::read_dir(repo.tag_ref_dir())?.next().is_some() {
