@@ -114,6 +114,21 @@ pub fn collect_paths(root: &Path, repo: &Repository, ig: &IgnoreEntries) -> Resu
     }
     Ok(paths)
 }
+pub fn collect_files_all(root: &Path) -> Result<Vec<RepoPath>> {
+    let mut paths: Vec<RepoPath> = Vec::new();
+
+    let dirs = fs::read_dir(root)?;
+    for dir in dirs {
+        let rec_path = dir?.path();
+
+        if rec_path.is_dir() {
+            paths.extend(collect_files_all(&rec_path)?);
+        } else {
+            paths.push(RepoPath::new(&rec_path));
+        }
+    }
+    Ok(paths)
+}
 pub fn collect_files(root: &Path, repo: &Repository, ig: &IgnoreEntries) -> Result<Vec<RepoPath>> {
     let mut files: Vec<RepoPath> = Vec::new();
 
